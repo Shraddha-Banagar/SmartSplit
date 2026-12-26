@@ -11,10 +11,10 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=settings.APP_NAME, version="1.0.0")
 
-# Allow any local dev frontend origin (localhost/127.0.0.1 on any port).
+# Allow local dev web and Expo/mobile origins.
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
+    allow_origin_regex=r"^(https?|exp)://(localhost|127\.0\.0\.1|10\.0\.2\.2|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}):\d+$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "SmartSplit",
+    "slug": "smartsplit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "smartsplit",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.smartsplit.app"
+    },
+    "android": {
+      "package": "com.smartsplit.app"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow SmartSplit to access photos to scan receipts.",
+          "cameraPermission": "Allow SmartSplit to use the camera to scan receipts."
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

@@ -24,7 +24,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env  # then edit values
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ## Frontend Setup
@@ -49,6 +49,9 @@ npm run dev
 
 ### frontend/.env
 - `VITE_API_URL` - backend base URL (e.g. `http://localhost:8000`)
+
+### mobile/.env
+- `EXPO_PUBLIC_API_URL` - optional override for the backend base URL; leave empty to auto-detect from the Expo dev server host (`http://<LAN host>:8000`). For Android emulator set `http://10.0.2.2:8000`; for a physical device use the computer's LAN IP. The backend must listen on `0.0.0.0:8000`.
 
 ## Core Rules
 - Manual expense entry always works; receipt scanning is optional assistance.
