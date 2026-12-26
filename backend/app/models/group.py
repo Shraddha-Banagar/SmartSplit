@@ -21,6 +21,7 @@ class Group(Base):
     is_archived: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
+    creator = relationship("User", foreign_keys=[created_by])
     members = relationship("GroupMember", back_populates="group", cascade="all, delete-orphan")
     expenses = relationship("Expense", back_populates="group", cascade="all, delete-orphan")
     settlements = relationship("Settlement", back_populates="group", cascade="all, delete-orphan")

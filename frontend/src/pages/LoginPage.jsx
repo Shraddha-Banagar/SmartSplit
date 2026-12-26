@@ -2,7 +2,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Wallet } from 'lucide-react';
-import api from '../services/api';
+import api, { getApiErrorMessage } from '../services/api';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -22,10 +22,11 @@ export default function LoginPage() {
     e.preventDefault();
     setError(''); setLoading(true);
     try {
-      await login(email, password);
+      await login(email.trim(), password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Unable to sign in');
+      console.error('Login failed:', err);
+      setError(getApiErrorMessage(err, 'Unable to sign in'));
     } finally { setLoading(false); }
   };
 
@@ -37,7 +38,7 @@ export default function LoginPage() {
       setResetMsg('If the account exists, a reset token was generated.');
       if (data.dev_reset_token) { setResetToken(data.dev_reset_token); setResetStep(2); }
     } catch (err) {
-      setError(err.response?.data?.detail || 'Could not request reset');
+      setError(getApiErrorMessage(err, 'Could not request reset'));
     }
   };
 
@@ -48,7 +49,7 @@ export default function LoginPage() {
       setResetMsg('Password updated. You can sign in now.');
       setShowReset(false); setResetStep(1); setResetToken(''); setNewPassword('');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Could not reset password');
+      setError(getApiErrorMessage(err, 'Could not reset password'));
     }
   };
 

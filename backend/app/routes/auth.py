@@ -16,18 +16,28 @@ AVATAR_COLORS = ["#403D88", "#8B639B", "#AF719D", "#F8B2B2", "#5B8A72", "#6B8FBD
 
 @router.post("/register", response_model=Token)
 def register(payload: UserCreate, db: Session = Depends(get_db)):
-    existing = db.query(User).filter(User.email == payload.email.lower()).first()
+    email = payload.email.lower().strip()
+    existing = db.query(User).filter(User.email == email).first()
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")
     color = AVATAR_COLORS[db.query(User).count() % len(AVATAR_COLORS)]
+    try:
+        password_hash = hash_password(payload.password)
+    except Exception as e:
+        # Surfaces missing/invalid argon2 backend clearly instead of a generic 500.
+        raise HTTPException(status_code=500, detail=f"Password hashing failed: {e}")
     user = User(
         name=payload.name.strip(),
-        email=payload.email.lower().strip(),
-        password_hash=hash_password(payload.password),
+        email=email,
+        password_hash=password_hash,
         avatar_color=color,
     )
     db.add(user)
-    db.commit()
+    try:
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=f"Could not create account: {e.orig if hasattr(e, 'orig') else e}")
     db.refresh(user)
     token = create_access_token({"sub": str(user.id)})
     return Token(access_token=token, user=user)

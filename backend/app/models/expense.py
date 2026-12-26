@@ -28,9 +28,12 @@ class Expense(Base):
 
     group = relationship("Group", back_populates="expenses")
     payer = relationship("User", foreign_keys=[payer_id])
+    creator = relationship("User", foreign_keys=[created_by])
+    updater = relationship("User", foreign_keys=[updated_by])
     splits = relationship("ExpenseSplit", back_populates="expense", cascade="all, delete-orphan")
     items = relationship("ExpenseItem", back_populates="expense", cascade="all, delete-orphan")
-    receipt = relationship("Receipt", back_populates="expense")
+    # Canonical link uses expenses.receipt_id (the field written by the API).
+    receipt = relationship("Receipt", back_populates="expense", foreign_keys=[receipt_id], uselist=False)
 
 
 class ExpenseSplit(Base):

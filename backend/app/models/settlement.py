@@ -22,3 +22,4 @@ class Settlement(Base):
     group = relationship("Group", back_populates="settlements")
     from_user = relationship("User", foreign_keys=[from_user_id])
     to_user = relationship("User", foreign_keys=[to_user_id])
+    creator = relationship("User", foreign_keys=[created_by])

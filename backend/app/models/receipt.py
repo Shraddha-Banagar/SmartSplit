@@ -20,5 +20,6 @@ class Receipt(Base):
     extraction_status: Mapped[str] = mapped_column(String(30), default="pending")  # pending|extracted|failed|manual
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-    expense = relationship("Expense", back_populates="receipt", uselist=False, foreign_keys="Expense.receipt_id")
+    # Paired with Expense.receipt via the canonical Expense.receipt_id FK (API uses this link).
+    expense = relationship("Expense", back_populates="receipt", foreign_keys="Expense.receipt_id", uselist=False)
     uploader = relationship("User", foreign_keys=[uploaded_by])

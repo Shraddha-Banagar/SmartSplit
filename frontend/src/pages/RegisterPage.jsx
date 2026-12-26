@@ -2,6 +2,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Wallet } from 'lucide-react';
+import { getApiErrorMessage } from '../services/api';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -16,10 +17,11 @@ export default function RegisterPage() {
     e.preventDefault();
     setError(''); setLoading(true);
     try {
-      await register(name, email, password);
+      await register(name.trim(), email.trim(), password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Unable to create account');
+      console.error('Register failed:', err);
+      setError(getApiErrorMessage(err, 'Unable to create account'));
     } finally { setLoading(false); }
   };
 
